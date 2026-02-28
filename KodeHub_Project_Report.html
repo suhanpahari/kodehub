@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>KodeHub – Project Technical Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+  :root {
+    --kh-bg:      #0d1117;
+    --kh-surface: #161b22;
+    --kh-border:  #30363d;
+    --kh-accent:  #a78bfa;
+    --kh-cyan:    #22d3ee;
+    --kh-green:   #3fb950;
+    --kh-text:    #e6edf3;
+    --kh-muted:   #8b949e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #1a1a2e;
+    font-size: 11pt;
+    line-height: 1.7;
+  }
+
+  /* ── COVER PAGE ─────────────────────────────────── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 50%, #0d1117 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%);
+    top: -100px; left: -100px;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,211,238,0.1) 0%, transparent 70%);
+    bottom: -80px; right: -80px;
+  }
+
+  .cover-logo {
+    font-size: 56pt;
+    font-weight: 800;
+    color: #e6edf3;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .cover-logo span { color: #a78bfa; }
+
+  .cover-subtitle {
+    font-size: 13pt;
+    color: #8b949e;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .cover-divider {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    border-radius: 2px;
+    margin: 24px auto;
+  }
+
+  .cover-title {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #e6edf3;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .cover-desc {
+    font-size: 11pt;
+    color: #8b949e;
+    max-width: 520px;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .cover-team {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    position: relative;
+  }
+
+  .cover-member {
+    background: rgba(167,139,250,0.08);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 12px;
+    padding: 16px 28px;
+    color: #e6edf3;
+    font-size: 10pt;
+  }
+
+  .cover-member .role {
+    font-size: 8pt;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta {
+    position: absolute;
+    bottom: 40px;
+    color: #8b949e;
+    font-size: 9pt;
+  }
+
+  /* ── TOC PAGE ────────────────────────────────────── */
+  .toc-page {
+    padding: 60px 72px;
+    page-break-after: always;
+    min-height: 100vh;
+  }
+
+  .toc-page h2 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    border-bottom: 3px solid #a78bfa;
+    padding-bottom: 12px;
+    margin-bottom: 32px;
+  }
+
+  .toc-entry {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+
+  .toc-num {
+    font-size: 20pt;
+    font-weight: 800;
+    color: #a78bfa;
+    min-width: 48px;
+  }
+
+  .toc-content { flex: 1; padding-left: 12px; }
+
+  .toc-content h3 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+
+  .toc-content p {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  /* ── SECTION PAGES ───────────────────────────────── */
+  .section-break {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    page-break-before: always;
+    page-break-after: always;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-break::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    top: -200px; left: -200px;
+  }
+
+  .section-break.s1::before { background: radial-gradient(circle, rgba(167,139,250,0.2) 0%, transparent 70%); }
+  .section-break.s2::before { background: radial-gradient(circle, rgba(34,211,238,0.15) 0%, transparent 70%); }
+  .section-break.s3::before { background: radial-gradient(circle, rgba(63,185,80,0.15) 0%, transparent 70%); }
+
+  .section-break .sec-num {
+    font-size: 10pt;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .s1 .sec-num { color: #a78bfa; }
+  .s2 .sec-num { color: #22d3ee; }
+  .s3 .sec-num { color: #3fb950; }
+
+  .section-break h1 {
+    font-size: 30pt;
+    font-weight: 800;
+    color: #e6edf3;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .section-break p {
+    font-size: 12pt;
+    color: #8b949e;
+    max-width: 480px;
+    position: relative;
+  }
+
+  .sec-icon {
+    font-size: 56pt;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  /* ── CONTENT PAGES ───────────────────────────────── */
+  .content-page {
+    padding: 52px 72px;
+    page-break-after: always;
+  }
+
+  .content-page:last-child { page-break-after: auto; }
+
+  /* Section header strip */
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  .page-header .ph-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .s1 .ph-dot { background: #a78bfa; }
+  .s2 .ph-dot { background: #22d3ee; }
+  .s3 .ph-dot { background: #3fb950; }
+
+  .page-header h2 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    flex: 1;
+  }
+
+  .page-header .page-label {
+    font-size: 9pt;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Content headings */
+  h3.sub {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 28px 0 10px;
+    padding-left: 12px;
+    border-left: 3px solid #a78bfa;
+  }
+
+  .s2 h3.sub { border-left-color: #22d3ee; }
+  .s3 h3.sub { border-left-color: #3fb950; }
+
+  h4.subsub {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #333;
+    margin: 18px 0 6px;
+  }
+
+  p { margin-bottom: 10px; color: #2d2d2d; }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .card {
+    background: #f8f8fc;
+    border: 1px solid #e8e8f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .card.accent-violet { border-left: 4px solid #a78bfa; }
+  .card.accent-cyan   { border-left: 4px solid #22d3ee; }
+  .card.accent-green  { border-left: 4px solid #3fb950; }
+  .card.accent-orange { border-left: 4px solid #fb923c; }
+
+  .card h4 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+
+  .card p { font-size: 9.5pt; color: #444; margin: 0; }
+
+  /* Code blocks */
+  pre {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 12px 0;
+    overflow: hidden;
+    font-family: 'Fira Code', monospace;
+    font-size: 8.5pt;
+    line-height: 1.6;
+    color: #e6edf3;
+  }
+
+  pre .kw  { color: #ff79c6; }
+  pre .fn  { color: #50fa7b; }
+  pre .st  { color: #f1fa8c; }
+  pre .cm  { color: #6272a4; }
+  pre .num { color: #bd93f9; }
+
+  /* Flow diagram */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    background: #f0eeff;
+    border: 1.5px solid #c4b5fd;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #4c1d95;
+    text-align: center;
+    min-width: 90px;
+  }
+
+  .s2 .flow-step { background: #e0f9ff; border-color: #67e8f9; color: #0e7490; }
+  .s3 .flow-step { background: #e0fff0; border-color: #6ee7b7; color: #065f46; }
+
+  .flow-arrow {
+    font-size: 14pt;
+    color: #a78bfa;
+    padding: 0 6px;
+    font-weight: 700;
+  }
+
+  .s2 .flow-arrow { color: #22d3ee; }
+  .s3 .flow-arrow { color: #3fb950; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 9.5pt;
+  }
+
+  thead tr { background: #1a1a2e; color: #fff; }
+  thead th { padding: 10px 12px; text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #f8f8fc; }
+  tbody td { padding: 9px 12px; border-bottom: 1px solid #eee; color: #2d2d2d; }
+
+  /* Tag chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+  .chip {
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .chip-v { background: #ede9fe; color: #5b21b6; }
+  .chip-c { background: #cffafe; color: #0e7490; }
+  .chip-g { background: #d1fae5; color: #065f46; }
+  .chip-o { background: #ffedd5; color: #9a3412; }
+
+  /* Highlight box */
+  .highlight-box {
+    background: linear-gradient(135deg, #ede9fe, #cffafe);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 4px solid #a78bfa;
+  }
+
+  .highlight-box p { margin: 0; font-size: 10pt; color: #2d2d2d; }
+
+  /* UL styling */
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; color: #2d2d2d; font-size: 10.5pt; }
+  li strong { color: #1a1a2e; }
+
+  /* Print */
+  @media print {
+    body { font-size: 10pt; }
+    .cover, .section-break { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, pre, table, .highlight-box, .flow-step { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    pre { white-space: pre-wrap; word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">Kode<span>Hub</span></div>
+  <div class="cover-subtitle">Full-Stack Coding Platform</div>
+  <div class="cover-divider"></div>
+  <div class="cover-title">Project Technical Report</div>
+  <div class="cover-desc">
+    A comprehensive breakdown of the platform architecture across three engineering roles —
+    backend API, frontend UX, and data &amp; DevOps.
+  </div>
+  <div class="cover-team">
+    <div class="cover-member">
+      <div class="role">Section 01</div>
+      <strong>Suhan</strong><br/>API &amp; Cloud Functions
+    </div>
+    <div class="cover-member">
+      <div class="role">Section 02</div>
+      <strong>Tanisha</strong><br/>Frontend &amp; UX
+    </div>
+    <div class="cover-member">
+      <div class="role">Section 03</div>
+      <strong>Soumya</strong><br/>Data, DevOps &amp; Docs
+    </div>
+  </div>
+  <div class="cover-meta">KodeHub &nbsp;|&nbsp; Major Project II &nbsp;|&nbsp; 2026</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+════════════════════════════════════════════════════ -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+
+  <div class="toc-entry">
+    <div class="toc-num">01</div>
+    <div class="toc-content">
+      <h3>API &amp; Cloud-Function Engineering</h3>
+      <p>Python Cloud Functions · Firestore database design · Code execution engine · REST API surface · CORS &amp; serverless deployment</p>
+    </div>
+  </div>
+
+  <div class="toc-entry">
+    <div class="toc-num">02</div>
+    <div class="toc-content">
+      <h3>Frontend &amp; UX Engineering</h3>
+      <p>Angular 16 architecture · Component hierarchy · State management · Monaco Editor integration · PrimeNG &amp; Bootstrap UI · Client-side routing</p>
+    </div>
+  </div>
+
+  <div class="toc-entry">
+    <div class="toc-num">03</div>
+    <div class="toc-content">
+      <h3>Data, DevOps &amp; Documentation</h3>
+      <p>Sample-question library · JSON schema design · Firebase Hosting &amp; deployment scripts · Firestore rules · CI/CD pipeline · System design documentation</p>
+    </div>
+  </div>
+
+  <br/><br/>
+  <div style="background:#f8f8fc;border-radius:10px;padding:20px 24px;border-left:4px solid #a78bfa;">
+    <h4 style="font-size:11pt;color:#1a1a2e;margin-bottom:8px;">Platform Overview</h4>
+    <p style="font-size:10pt;color:#444;margin:0;">
+      KodeHub is a full-stack LeetCode-style coding platform. Users browse algorithmic problems,
+      write solutions in an integrated Monaco code editor, execute code against hidden test cases via a
+      Python serverless engine, and track their progress across sessions. The system is built with
+      <strong>Angular 16</strong> on the frontend, <strong>Python Google Cloud Functions</strong> on the backend,
+      and <strong>Google Cloud Firestore</strong> as the NoSQL database — all hosted on Firebase.
+    </p>
+  </div>
+
+  <br/>
+  <table>
+    <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend</td><td>Angular 16, Bootstrap 5, PrimeNG, Monaco Editor</td><td>SPA, problem display, code editing, results</td></tr>
+      <tr><td>Backend</td><td>Python, Google Cloud Functions (gen 1)</td><td>REST APIs, code execution, data logic</td></tr>
+      <tr><td>Database</td><td>Google Cloud Firestore (NoSQL)</td><td>Users, questions, submissions, bookmarks</td></tr>
+      <tr><td>Hosting</td><td>Firebase Hosting</td><td>Static Angular SPA deployment</td></tr>
+      <tr><td>Region</td><td>asia-south1 (Mumbai)</td><td>Low-latency for South Asia</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 1 BREAK
+════════════════════════════════════════════════════ -->
+<div class="section-break s1">
+  <div class="sec-icon">⚙️</div>
+  <div class="sec-num">Section 01</div>
+  <h1>API &amp; Cloud-Function<br/>Engineering</h1>
+  <p>Python · Google Cloud Functions · Firestore · Code Execution Engine · REST API</p>
+</div>
+
+
+<!-- ─── S1 Page 1: Architecture Overview ─────────────── -->
+<div class="content-page s1">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Architecture Overview</h2>
+    <span class="page-label">Section 01 · API Engineering</span>
+  </div>
+
+  <p>
+    The backend of KodeHub is built entirely on <strong>Google Cloud Functions</strong> — a serverless,
+    event-driven compute model where each API endpoint is an independently deployed Python function.
+    There is no persistent server; each function spins up on request, executes, and terminates.
+    All persistent state is stored in <strong>Google Cloud Firestore</strong>, a real-time NoSQL document database.
+  </p>
+
+  <h3 class="sub">Five Cloud Function Endpoints</h3>
+
+  <div class="card-grid">
+    <div class="card accent-violet">
+      <h4>🔗 /application (POST)</h4>
+      <p>Bootstrap endpoint. Called on page load — returns all questions and user-specific tracking data in a single payload to minimise round trips.</p>
+    </div>
+    <div class="card accent-violet">
+      <h4>📄 /question (GET · POST)</h4>
+      <p>GET fetches a single problem by qid (with full testcases). POST bulk-inserts questions from JSON — used during data seeding.</p>
+    </div>
+    <div class="card accent-violet">
+      <h4>⚡ /submission (GET · POST)</h4>
+      <p>Core execution endpoint. POST runs user code against hidden testcases, records submission, and updates stats. GET retrieves saved code.</p>
+    </div>
+    <div class="card accent-violet">
+      <h4>🔖 /bookmark (PUT)</h4>
+      <p>Toggles bookmark status for a user-question pair. Updates the userQuestions Firestore collection.</p>
+    </div>
+  </div>
+  <div class="card accent-orange" style="margin-top:0;">
+    <h4>👤 /user (POST · PUT)</h4>
+    <p>POST creates a new anonymous user with a UUID. PUT updates username/email. Auto-creation on first load enables guest usage without sign-up friction.</p>
+  </div>
+
+  <h3 class="sub">Request Flow</h3>
+  <div class="flow">
+    <div class="flow-step">Browser</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">HTTP Request<br/>(CORS)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Cloud<br/>Function</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Service<br/>Layer</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Firestore<br/>/ Executor</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">JSON<br/>Response</div>
+  </div>
+
+  <h3 class="sub">Entry Point — main.py</h3>
+  <p>
+    <code style="font-family:monospace;background:#f0eeff;padding:2px 6px;border-radius:4px;">main.py</code> is the single entry point that imports all function handlers and initialises the
+    Firebase Admin SDK. Cloud Functions uses this file as the deployment root.
+  </p>
+  <pre><span class="cm"># main.py – entry point for all Cloud Functions</span>
+<span class="kw">import</span> firebase_admin
+firebase_admin.initialize_app()
+
+<span class="kw">from</span> functions.application <span class="kw">import</span> application
+<span class="kw">from</span> functions.question   <span class="kw">import</span> question
+<span class="kw">from</span> functions.submission <span class="kw">import</span> submission, userQuestionSubmissions
+<span class="kw">from</span> functions.bookmark   <span class="kw">import</span> bookmark
+<span class="kw">from</span> functions.user       <span class="kw">import</span> user</pre>
+</div>
+
+
+<!-- ─── S1 Page 2: Firestore Design ──────────────────── -->
+<div class="content-page s1">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Firestore Database Design</h2>
+    <span class="page-label">Section 01 · API Engineering</span>
+  </div>
+
+  <p>
+    Firestore organises data in <strong>collections → documents → fields</strong>.
+    KodeHub uses five top-level collections, each managed by a dedicated Python service class.
+  </p>
+
+  <table>
+    <thead><tr><th>Collection</th><th>Document Key</th><th>Key Fields</th></tr></thead>
+    <tbody>
+      <tr><td><strong>users</strong></td><td>uid (UUID)</td><td>uid, username, email, createdAt</td></tr>
+      <tr><td><strong>questions</strong></td><td>qid</td><td>qid, title, diff, tags, prompt, examples, constraints, functionArguments, testcases (JSON string), accepted, submitted, questionLevel</td></tr>
+      <tr><td><strong>submissions</strong></td><td>sid (UUID)</td><td>sid, uid, qid, submittedCode, language</td></tr>
+      <tr><td><strong>userQuestions</strong></td><td>uid → qid</td><td>status (0/1/2), bookmark (bool)</td></tr>
+      <tr><td><strong>userSubmissions</strong></td><td>uid → qid</td><td>Array of {sid, status, language, runtime, time}</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">Service Classes</h3>
+
+  <h4 class="subsub">user_service.py</h4>
+  <ul>
+    <li><strong>getUser(uid)</strong> — Retrieves document from <em>users</em> collection by uid.</li>
+    <li><strong>addUser(username, email)</strong> — Generates UUID, writes new document, returns user object with <code style="font-family:monospace">createdAt</code> timestamp.</li>
+    <li><strong>updateUser(...)</strong> — Partial update of username / email fields.</li>
+  </ul>
+
+  <h4 class="subsub">question_service.py</h4>
+  <ul>
+    <li><strong>getQuestion(qid)</strong> — Fetches document; deserialises <code style="font-family:monospace">testcases</code> from stored JSON string to Python list.</li>
+    <li><strong>addQuestion(question)</strong> — Stores full question with serialised testcases.</li>
+    <li><strong>incrementSubmissionCount(questionRef, isAccepted)</strong> — Atomically increments <em>submitted</em>; increments <em>accepted</em> only if solution passed.</li>
+    <li><strong>getAllQuestions()</strong> — Returns metadata for all questions (excludes testcases for security).</li>
+  </ul>
+
+  <h4 class="subsub">user_question_service.py</h4>
+  <ul>
+    <li>Stores per-user progress as <code style="font-family:monospace">userQuestions/{uid}/{qid}</code>.</li>
+    <li>Status uses <em>max rule</em>: once Solved (2), status cannot downgrade to Attempted (1) or Unsolved (0).</li>
+    <li>Bookmark flag is toggled independently from status.</li>
+  </ul>
+
+  <h4 class="subsub">user_submission_service.py</h4>
+  <ul>
+    <li>Uses Firestore <strong>ArrayUnion</strong> to append submissions without overwriting history.</li>
+    <li>Each entry stores: sid, status (pass/fail), language, runtime (ms), ISO timestamp.</li>
+  </ul>
+
+  <pre><span class="cm"># Atomic submission count increment</span>
+<span class="kw">def</span> <span class="fn">incrementSubmissionCount</span>(questionRef, isAccepted):
+    updates = {<span class="st">"submitted"</span>: firestore.Increment(<span class="num">1</span>)}
+    <span class="kw">if</span> isAccepted:
+        updates[<span class="st">"accepted"</span>] = firestore.Increment(<span class="num">1</span>)
+    questionRef.update(updates)</pre>
+</div>
+
+
+<!-- ─── S1 Page 3: Execution Engine ──────────────────── -->
+<div class="content-page s1">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Code Execution Engine</h2>
+    <span class="page-label">Section 01 · API Engineering</span>
+  </div>
+
+  <p>
+    The execution engine is the most technically complex part of the backend. When a user submits code,
+    it must be run safely against hidden testcases, produce per-testcase results, respect a time limit,
+    and clean up all temporary files. This is handled by <code style="font-family:monospace">execution.py</code> and
+    <code style="font-family:monospace">run_code_template.txt</code>.
+  </p>
+
+  <h3 class="sub">Three-Phase Execution</h3>
+
+  <div class="flow" style="flex-direction:column;align-items:flex-start;gap:10px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step" style="min-width:120px;">Phase 1: Store</div>
+      <span style="font-size:10pt;color:#444;">Create temp dir <code style="font-family:monospace">local_storage/{uid}/{qid}/</code>, inject user code into template, write testcases.json</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step" style="min-width:120px;">Phase 2: Run</div>
+      <span style="font-size:10pt;color:#444;">Execute generated Python script via subprocess, capture stdout/stderr, parse output.json</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step" style="min-width:120px;">Phase 3: Cleanup</div>
+      <span style="font-size:10pt;color:#444;">Delete temp directory regardless of success or failure</span>
+    </div>
+  </div>
+
+  <h3 class="sub">Run Template — Thread-Based Safety</h3>
+  <p>
+    The run template wraps each testcase in a <code style="font-family:monospace">CustomThread</code> with a
+    <strong>2-second timeout</strong>. This prevents infinite loops from hanging the cloud function.
+    Each thread calls <code style="font-family:monospace">solve(*testcase_input)</code> (the user's function),
+    compares the output to the expected value, and records the result.
+  </p>
+
+  <pre><span class="cm"># Simplified thread execution per testcase</span>
+<span class="kw">class</span> <span class="fn">CustomThread</span>(threading.Thread):
+    <span class="kw">def</span> <span class="fn">run</span>(self):
+        <span class="kw">try</span>:
+            start = datetime.now()
+            self.result = solve(*self.input)
+            self.exec_time = (datetime.now() - start).microseconds // <span class="num">1000</span>
+            self.status = <span class="st">"passed"</span> <span class="kw">if</span> self.result == self.expected <span class="kw">else</span> <span class="st">"failed"</span>
+        <span class="kw">except</span> Exception <span class="kw">as</span> e:
+            self.status = <span class="st">"error"</span>
+            self.error_text = str(e)
+
+<span class="cm"># Timeout check</span>
+thread.join(timeout=<span class="num">2</span>)
+<span class="kw">if</span> thread.is_alive():
+    thread.status = <span class="st">"tle"</span>  <span class="cm"># Time Limit Exceeded</span></pre>
+
+  <h3 class="sub">Execution Result Schema</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>finalStatus</td><td>bool</td><td>True only if all testcases passed</td></tr>
+      <tr><td>passedCases</td><td>int</td><td>Number of testcases that passed</td></tr>
+      <tr><td>totalCases</td><td>int</td><td>Total testcases in the problem</td></tr>
+      <tr><td>results[]</td><td>array</td><td>Per-testcase: tid, status, output, expected, executionTime, stdout, stderr</td></tr>
+      <tr><td>runtime</td><td>int (ms)</td><td>Total wall-clock execution time</td></tr>
+      <tr><td>error / errorText</td><td>bool / str</td><td>Top-level error flag and message</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box">
+    <p><strong>Testcase Statuses:</strong> &nbsp;<strong>passed</strong> — correct output &nbsp;|&nbsp;
+    <strong>failed</strong> — wrong answer &nbsp;|&nbsp;
+    <strong>error</strong> — runtime exception &nbsp;|&nbsp;
+    <strong>tle</strong> — Time Limit Exceeded (&gt;2 s)</p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 2 BREAK
+════════════════════════════════════════════════════ -->
+<div class="section-break s2">
+  <div class="sec-icon">🎨</div>
+  <div class="sec-num">Section 02</div>
+  <h1>Frontend &amp; UX Engineering</h1>
+  <p>Angular 16 · Bootstrap 5 · PrimeNG · Monaco Editor · RxJS · Client-side Routing</p>
+</div>
+
+
+<!-- ─── S2 Page 1: Angular Architecture ──────────────── -->
+<div class="content-page s2">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Angular Architecture</h2>
+    <span class="page-label">Section 02 · Frontend Engineering</span>
+  </div>
+
+  <p>
+    The frontend is a <strong>Single-Page Application (SPA)</strong> built with Angular 16. It uses
+    Angular's module system, component-based architecture, and RxJS reactive streams to manage state and
+    communicate with the backend. PrimeNG provides advanced UI components; Bootstrap 5 handles layout and
+    responsive grid; Monaco Editor (the same engine powering VS Code) handles code input.
+  </p>
+
+  <h3 class="sub">Module &amp; Component Hierarchy</h3>
+
+  <pre style="font-size:8pt;">AppModule
+├── AppComponent          (root — navbar + router-outlet)
+│   └── RouterOutlet
+│       └── MainComponent          (page wrapper — loads application data)
+│           └── RouterOutlet
+│               └── ProblemsComponent      (problem list + stats)
+│                   ├── StatsComponent     (doughnut chart sidebar)
+│                   └── RouterOutlet
+│                       └── ProblemComponent   (split-pane problem solver)
+│                           ├── PromptComponent    (problem statement + hints)
+│                           ├── EditorComponent    (Monaco code editor)
+│                           ├── ResultComponent    (execution results)
+│                           └── SubmissionsComponent (submission history)</pre>
+
+  <h3 class="sub">Routing Strategy</h3>
+  <table>
+    <thead><tr><th>URL</th><th>Component</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>/</td><td>—</td><td>Redirect → /problems</td></tr>
+      <tr><td>/problems</td><td>ProblemsComponent</td><td>All problems list</td></tr>
+      <tr><td>/problems/top-10</td><td>ProblemsComponent</td><td>Top 10 problems filtered</td></tr>
+      <tr><td>/problems/top-25</td><td>ProblemsComponent</td><td>Top 25 problems filtered</td></tr>
+      <tr><td>/problems/:qid</td><td>ProblemComponent</td><td>Problem detail + editor</td></tr>
+      <tr><td>**</td><td>—</td><td>Wildcard → /problems</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">State Management — DataService</h3>
+  <p>
+    Rather than a third-party state library, KodeHub uses a single <strong>DataService</strong> (provided at root)
+    as the central store. All components inject it to read or update shared state.
+  </p>
+
+  <div class="card-grid">
+    <div class="card accent-cyan">
+      <h4>Questions State</h4>
+      <p>questions[], filteredQuestions[], questionTable for the currently open problem. Filtering by QuestionLevel is done in-memory.</p>
+    </div>
+    <div class="card accent-cyan">
+      <h4>User State</h4>
+      <p>uid, username, email — persisted to localStorage and restored on every load via AuthService.</p>
+    </div>
+    <div class="card accent-cyan">
+      <h4>Statistics</h4>
+      <p>profileProblemStats (easy/medium/hard solved counts) + statsChartData array fed directly to the ng2-charts doughnut chart.</p>
+    </div>
+    <div class="card accent-cyan">
+      <h4>RxJS Subjects</h4>
+      <p>applicationStateEvent and statsUpdateEvent broadcast state changes across unrelated components without tight coupling.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── S2 Page 2: Key Components & UX ───────────────── -->
+<div class="content-page s2">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Key Components &amp; UX Design</h2>
+    <span class="page-label">Section 02 · Frontend Engineering</span>
+  </div>
+
+  <h3 class="sub">Problems List (ProblemsComponent)</h3>
+  <p>
+    The landing view shows all problems in a PrimeNG <code style="font-family:monospace">p-table</code> with pagination (15 per page).
+    Filter chips at the top switch between All / Top 10 / Top 25 problems using Angular Router navigation.
+    A <em>Pick Any</em> button selects a random problem from the current filtered set.
+  </p>
+  <ul>
+    <li>Difficulty badges are colour-coded: <span style="color:#3fb950;font-weight:700;">Easy</span> · <span style="color:#a78bfa;font-weight:700;">Medium</span> · <span style="color:#f87171;font-weight:700;">Hard</span></li>
+    <li>Acceptance rate is calculated client-side: <code style="font-family:monospace">(accepted / submitted) × 100</code></li>
+    <li>Status icons indicate Unsolved / Attempted / Solved per user</li>
+    <li>Bookmark star toggles UI instantly then syncs to backend asynchronously</li>
+  </ul>
+
+  <h3 class="sub">Problem Solver (ProblemComponent)</h3>
+  <p>
+    The solver uses a <strong>PrimeNG Splitter</strong> — a resizable split-pane layout. The left panel shows
+    the problem statement; the right panel is vertically split between the code editor (60%) and results (40%).
+    Height adapts dynamically to the window via <code style="font-family:monospace">@HostListener('window:resize')</code>.
+  </p>
+
+  <div class="flow">
+    <div class="flow-step">Problem<br/>Statement</div>
+    <div class="flow-arrow">|</div>
+    <div class="flow-step">Monaco<br/>Editor</div>
+    <div class="flow-arrow">↕</div>
+    <div class="flow-step">Test<br/>Results</div>
+  </div>
+
+  <h3 class="sub">Editor (EditorComponent)</h3>
+  <ul>
+    <li>Monaco Editor with <strong>vs-dark</strong> theme, Python syntax highlighting, minimap disabled.</li>
+    <li>Default code template: <code style="font-family:monospace">def solve(param1, param2):\n    pass</code> — generated from question's <code style="font-family:monospace">functionArguments</code>.</li>
+    <li><strong>Run</strong> button executes code without saving to submission history.</li>
+    <li><strong>Submit</strong> button executes and records the submission, then switches to Submissions tab.</li>
+    <li>Both buttons are disabled during loading to prevent double-submit.</li>
+  </ul>
+
+  <h3 class="sub">Prompt (PromptComponent)</h3>
+  <ul>
+    <li>Renders problem description with custom <code style="font-family:monospace">&#123;&#123; variable &#125;&#125;</code> syntax highlighting — variables in the prompt text are wrapped in a monospace span automatically.</li>
+    <li>Shows examples (Input / Output / Explanation) and constraints.</li>
+    <li>Hints are listed but require scrolling, avoiding spoilers at a glance.</li>
+    <li>Tabs switch between Description and Submissions views in the same panel.</li>
+  </ul>
+
+  <h3 class="sub">Result &amp; Submissions</h3>
+  <p>
+    After execution, the result panel shows pass/fail count, per-testcase status, actual vs expected
+    output, execution time, and any stderr. Submissions tab lists previous attempts with language,
+    runtime, status, and timestamp — clicking any entry loads the code in a read-only Monaco editor.
+  </p>
+
+  <h3 class="sub">UI Colour Palette (KodeHub Branding)</h3>
+  <div class="chips">
+    <span class="chip chip-v">Background #0d1117</span>
+    <span class="chip chip-v">Surface #161b22</span>
+    <span class="chip chip-v">Accent Violet #a78bfa</span>
+    <span class="chip chip-c">Cyan #22d3ee</span>
+    <span class="chip chip-g">Success #3fb950</span>
+    <span class="chip chip-o">Danger #f87171</span>
+  </div>
+  <p>
+    All colours are defined as CSS custom properties (<code style="font-family:monospace">--kh-*</code>) in
+    <code style="font-family:monospace">styles.scss</code>, allowing consistent theming across the entire app.
+    Bootstrap's dark theme is activated via the <code style="font-family:monospace">data-bs-theme="dark"</code> attribute on the root element.
+  </p>
+</div>
+
+
+<!-- ─── S2 Page 3: Data Flow & Interfaces ────────────── -->
+<div class="content-page s2">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Data Flow &amp; TypeScript Interfaces</h2>
+    <span class="page-label">Section 02 · Frontend Engineering</span>
+  </div>
+
+  <h3 class="sub">Application Load Flow</h3>
+  <div class="flow" style="flex-direction:column;align-items:flex-start;gap:10px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">App Init</div>
+      <span style="font-size:10pt;color:#444;">AuthService reads uid / username / email from localStorage</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">MainComponent</div>
+      <span style="font-size:10pt;color:#444;">Calls ApplicationService.getApplicationData() → loads mock-data.json (40 questions)</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">DataService</div>
+      <span style="font-size:10pt;color:#444;">processQuestions() maps raw data to QuestionTable[], calculates stats, emits COMPLETE state</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">ProblemsComponent</div>
+      <span style="font-size:10pt;color:#444;">Renders p-table from filteredQuestions[], StatsComponent renders doughnut chart</span>
+    </div>
+  </div>
+
+  <h3 class="sub">Code Execution Flow</h3>
+  <div class="flow" style="flex-direction:column;align-items:flex-start;gap:10px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">EditorComponent</div>
+      <span style="font-size:10pt;color:#444;">User clicks Run/Submit → emits {code, submit, language} via @Output EventEmitter</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">ProblemComponent</div>
+      <span style="font-size:10pt;color:#444;">Sets ExecutionState.RUN_LOADING / SUBMIT_LOADING, calls SubmissionService.execute()</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">Backend</div>
+      <span style="font-size:10pt;color:#444;">Cloud Function runs code, returns TestResult JSON</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="flow-step s2" style="min-width:140px;background:#e0f9ff;border-color:#67e8f9;color:#0e7490;">ResultComponent</div>
+      <span style="font-size:10pt;color:#444;">Displays per-testcase results; if submit=true, DataService updates profile stats</span>
+    </div>
+  </div>
+
+  <h3 class="sub">Key TypeScript Interfaces</h3>
+  <table>
+    <thead><tr><th>Interface / Enum</th><th>Purpose</th><th>Key Values</th></tr></thead>
+    <tbody>
+      <tr><td>Difficulty</td><td>Problem difficulty level</td><td>EASY=1, MEDIUM=2, HARD=3</td></tr>
+      <tr><td>QuestionLevel</td><td>Filter for problem lists</td><td>TOP_10=1, TOP_25=3, ALL=5</td></tr>
+      <tr><td>UserQuestionStatus</td><td>User's progress on problem</td><td>UNSOLVED=0, ATTEMPTED=1, SOLVED=2</td></tr>
+      <tr><td>ExecutionState</td><td>UI loading state</td><td>RUN_LOADING, SUBMIT_LOADING, COMPLETE, CLIENT_ERROR, SERVER_ERROR, TIMEOUT_ERROR</td></tr>
+      <tr><td>QuestionTable</td><td>Row data in problems list</td><td>qid, title, diff, tags, status, bookmark, accepted, submitted</td></tr>
+      <tr><td>TestResult</td><td>Execution response</td><td>finalStatus, passedCases, totalCases, results[], runtime</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 3 BREAK
+════════════════════════════════════════════════════ -->
+<div class="section-break s3">
+  <div class="sec-icon">🗄️</div>
+  <div class="sec-num">Section 03</div>
+  <h1>Data, DevOps &amp;<br/>Documentation</h1>
+  <p>Sample-Question Library · JSON Schema · Firebase Deployment · CI/CD · Firestore Rules · Docs</p>
+</div>
+
+
+<!-- ─── S3 Page 1: Sample Question Library ───────────── -->
+<div class="content-page s3">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Sample-Question Library</h2>
+    <span class="page-label">Section 03 · Data &amp; DevOps</span>
+  </div>
+
+  <p>
+    The sample-question library is a curated collection of <strong>40 algorithmic problems</strong> stored as
+    individual JSON files. These files serve as the data source for the platform — seeded into Firestore
+    during deployment, or loaded directly as static assets for local development.
+  </p>
+
+  <h3 class="sub">File Naming Convention</h3>
+  <pre>q_{NUMERIC_QID}_{Title_Slug}.json
+Examples:
+  q_10121_Palindrome_Number.json
+  q_10122_Two_Sum.json
+  q_10159_Coin_Change.json</pre>
+
+  <h3 class="sub">Question JSON Schema</h3>
+  <pre>{
+  <span class="st">"question"</span>: {
+    <span class="st">"qid"</span>: <span class="st">"q_10121"</span>,
+    <span class="st">"diff"</span>: <span class="num">1</span>,                  <span class="cm">// 1=Easy  2=Medium  3=Hard</span>
+    <span class="st">"tags"</span>: [<span class="st">"Math"</span>],
+    <span class="st">"title"</span>: <span class="st">"Palindrome Number"</span>,
+    <span class="st">"prompt"</span>: [<span class="st">"Determine whether {{ x }} is a palindrome..."</span>],
+    <span class="st">"examples"</span>: [
+      { <span class="st">"input"</span>: <span class="st">"121"</span>, <span class="st">"output"</span>: <span class="st">"true"</span>, <span class="st">"explanations"</span>: [<span class="st">"..."</span>] }
+    ],
+    <span class="st">"constraints"</span>: [<span class="st">"Do not convert to a string."</span>],
+    <span class="st">"functionArguments"</span>: [<span class="st">"x"</span>],
+    <span class="st">"hints"</span>: [<span class="st">"Think about how to reverse a number."</span>]
+  },
+  <span class="st">"testcases"</span>: [
+    { <span class="st">"tid"</span>: <span class="st">"1"</span>, <span class="st">"input"</span>: [<span class="num">121</span>], <span class="st">"expected"</span>: <span class="num">true</span> },
+    { <span class="st">"tid"</span>: <span class="st">"2"</span>, <span class="st">"input"</span>: [-<span class="num">121</span>], <span class="st">"expected"</span>: <span class="num">false</span> }
+  ],
+  <span class="st">"submitted"</span>: <span class="num">0</span>,
+  <span class="st">"accepted"</span>: <span class="num">0</span>,
+  <span class="st">"questionLevel"</span>: <span class="num">5</span>   <span class="cm">// 1=top-10  3=top-25  5=all</span>
+}</pre>
+
+  <h3 class="sub">Topics Covered (40 Problems)</h3>
+  <div class="chips">
+    <span class="chip chip-g">Arrays</span>
+    <span class="chip chip-g">Strings</span>
+    <span class="chip chip-g">Dynamic Programming</span>
+    <span class="chip chip-g">Math</span>
+    <span class="chip chip-g">Stack / Queue</span>
+    <span class="chip chip-g">Greedy</span>
+    <span class="chip chip-g">Binary Search</span>
+    <span class="chip chip-g">BFS / DFS</span>
+    <span class="chip chip-g">Hashing</span>
+    <span class="chip chip-g">Intervals</span>
+    <span class="chip chip-g">Heaps / Priority Queue</span>
+    <span class="chip chip-g">Bit Manipulation</span>
+  </div>
+
+  <table>
+    <thead><tr><th>Category</th><th>Sample Problems</th><th>Difficulty Mix</th></tr></thead>
+    <tbody>
+      <tr><td>Arrays</td><td>Two Sum, 3Sum, 4Sum, Contains Duplicate, Jump Game</td><td>Easy – Hard</td></tr>
+      <tr><td>Dynamic Programming</td><td>Climbing Stairs, House Robber, Coin Change, Unique Paths</td><td>Easy – Medium</td></tr>
+      <tr><td>Stack / Queue</td><td>Valid Parentheses, Daily Temperatures, Evaluate RPN</td><td>Easy – Medium</td></tr>
+      <tr><td>Greedy</td><td>Best Time to Buy Stock I–IV, Candy, Jump Game</td><td>Easy – Hard</td></tr>
+      <tr><td>String / Math</td><td>Palindrome Number, Reverse Integer, Add Binary</td><td>Easy – Medium</td></tr>
+      <tr><td>BFS / Advanced</td><td>Word Ladder, Median of Two Sorted Arrays</td><td>Hard</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">questionLevel Filter System</h3>
+  <p>
+    The <code style="font-family:monospace">questionLevel</code> field controls which filter tabs each problem appears in.
+    The frontend filters with: <em>question.questionLevel ≤ filterQuestionLevel</em>.
+    This means Top 10 (level 1) problems are always included in Top 25 (level 3) and All (level 5) views.
+  </p>
+</div>
+
+
+<!-- ─── S3 Page 2: Deployment & Infrastructure ───────── -->
+<div class="content-page s3">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Deployment &amp; Infrastructure</h2>
+    <span class="page-label">Section 03 · Data &amp; DevOps</span>
+  </div>
+
+  <h3 class="sub">Firebase Configuration (firebase.json)</h3>
+  <pre>{
+  <span class="st">"firestore"</span>: {
+    <span class="st">"rules"</span>: <span class="st">"firestore.rules"</span>,
+    <span class="st">"indexes"</span>: <span class="st">"firestore.indexes.json"</span>
+  },
+  <span class="st">"functions"</span>: [{
+    <span class="st">"source"</span>: <span class="st">"functions"</span>,
+    <span class="st">"codebase"</span>: <span class="st">"default"</span>,
+    <span class="st">"ignore"</span>: [<span class="st">"venv"</span>, <span class="st">".git"</span>, <span class="st">"*.log"</span>, <span class="st">"*.local"</span>]
+  }],
+  <span class="st">"emulators"</span>: {
+    <span class="st">"firestore"</span>: { <span class="st">"host"</span>: <span class="st">"127.0.0.1"</span>, <span class="st">"port"</span>: <span class="st">"8081"</span> }
+  }
+}</pre>
+
+  <h3 class="sub">Backend Deployment</h3>
+  <div class="card-grid">
+    <div class="card accent-green">
+      <h4>Cloud Functions Deployment</h4>
+      <p><code style="font-family:monospace">firebase deploy --only functions</code><br/>
+      Deploys all Python functions to GCP asia-south1 region. Each function gets its own HTTPS URL.</p>
+    </div>
+    <div class="card accent-green">
+      <h4>Firestore Rules Deployment</h4>
+      <p><code style="font-family:monospace">firebase deploy --only firestore:rules</code><br/>
+      Pushes security rules to Firestore. Rules define who can read/write which collections.</p>
+    </div>
+    <div class="card accent-green">
+      <h4>Data Seeding</h4>
+      <p>POST to /question endpoint with question JSON from sample-questions/ directory. Script iterates all 40 files and inserts into Firestore.</p>
+    </div>
+    <div class="card accent-green">
+      <h4>Local Emulator</h4>
+      <p><code style="font-family:monospace">firebase emulators:start</code><br/>
+      Runs Firestore on localhost:8081. Environment config points to local URLs for development.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Frontend Deployment</h3>
+  <div class="flow">
+    <div class="flow-step s3" style="background:#e0fff0;border-color:#6ee7b7;color:#065f46;">ng build<br/>--prod</div>
+    <div class="flow-arrow" style="color:#3fb950;">→</div>
+    <div class="flow-step s3" style="background:#e0fff0;border-color:#6ee7b7;color:#065f46;">dist/<br/>output</div>
+    <div class="flow-arrow" style="color:#3fb950;">→</div>
+    <div class="flow-step s3" style="background:#e0fff0;border-color:#6ee7b7;color:#065f46;">firebase<br/>deploy</div>
+    <div class="flow-arrow" style="color:#3fb950;">→</div>
+    <div class="flow-step s3" style="background:#e0fff0;border-color:#6ee7b7;color:#065f46;">Firebase<br/>Hosting CDN</div>
+  </div>
+
+  <h3 class="sub">Environment Configuration Strategy</h3>
+  <table>
+    <thead><tr><th>Environment</th><th>API Target</th><th>File</th></tr></thead>
+    <tbody>
+      <tr><td>Local Development</td><td>http://127.0.0.1:5001/… (Firebase Emulator)</td><td>environment.ts</td></tr>
+      <tr><td>Production</td><td>https://application-5pcvasnbuq-el.a.run.app (Cloud Run)</td><td>environment.prod.ts</td></tr>
+      <tr><td>Local (Static)</td><td>assets/mock-data.json (40 questions, no backend needed)</td><td>application.service.ts</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">Firestore Security Rules</h3>
+  <pre><span class="cm">// firestore.rules</span>
+rules_version = <span class="st">'2'</span>;
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: <span class="kw">if</span> request.time &lt; timestamp.date(<span class="num">2024</span>, <span class="num">6</span>, <span class="num">6</span>);
+    }
+  }
+}</pre>
+  <div class="highlight-box">
+    <p><strong>Note:</strong> The current Firestore rule uses a temporary time-based bypass for development. Before production use, this should be replaced with role-based rules — e.g., users can only read/write their own userQuestions and userSubmissions documents.</p>
+  </div>
+</div>
+
+
+<!-- ─── S3 Page 3: Documentation & System Design ─────── -->
+<div class="content-page s3">
+  <div class="page-header">
+    <div class="ph-dot"></div>
+    <h2>Documentation &amp; System Design</h2>
+    <span class="page-label">Section 03 · Data &amp; DevOps</span>
+  </div>
+
+  <h3 class="sub">System Design Diagrams</h3>
+  <p>
+    The project includes eight architectural diagrams in <code style="font-family:monospace">system-design-diagrams/</code>
+    covering the full stack from frontend to database to deployment:
+  </p>
+  <ul>
+    <li><strong>System Design Overview</strong> — End-to-end architecture showing all layers</li>
+    <li><strong>Database Schema</strong> — Firestore collection relationships and document structure</li>
+    <li><strong>Implementation Design</strong> — Component interactions and data flow</li>
+    <li><strong>Frontend Architecture</strong> — Angular module hierarchy and routing</li>
+    <li><strong>Backend Architecture</strong> — Cloud Function structure and service layer</li>
+    <li><strong>Execution Module Architecture</strong> — Thread-based code runner design</li>
+    <li><strong>Frontend Deployment</strong> — Angular build → Firebase Hosting pipeline</li>
+    <li><strong>Backend Deployment</strong> — Python functions → GCP Cloud Functions pipeline</li>
+  </ul>
+
+  <h3 class="sub">Local Development Setup</h3>
+
+  <h4 class="subsub">Frontend (Angular)</h4>
+  <pre><span class="cm"># 1. Navigate to frontend</span>
+cd frontend/algo-bytes-web-app
+
+<span class="cm"># 2. Install dependencies</span>
+npm install --legacy-peer-deps
+
+<span class="cm"># 3. Install missing chart peer dependency</span>
+npm install chart.js --legacy-peer-deps
+
+<span class="cm"># 4. Start development server</span>
+npm start
+<span class="cm"># App runs at http://localhost:4200/problems</span></pre>
+
+  <h4 class="subsub">Backend (Python Cloud Functions)</h4>
+  <pre><span class="cm"># 1. Install Firebase CLI</span>
+npm install -g firebase-tools
+
+<span class="cm"># 2. Login</span>
+firebase login
+
+<span class="cm"># 3. Start emulators (Firestore + Functions)</span>
+firebase emulators:start
+
+<span class="cm"># 4. Seed questions (run once)</span>
+python seed_questions.py  <span class="cm"># posts all 40 questions to /question endpoint</span></pre>
+
+  <h3 class="sub">Dependencies Summary</h3>
+  <div class="card-grid">
+    <div class="card accent-green">
+      <h4>Frontend (npm)</h4>
+      <p>angular/core 16, bootstrap 5.3, primeng 16, primeicons, @materia-ui/ngx-monaco-editor, ng2-charts, chart.js, rxjs 7.8</p>
+    </div>
+    <div class="card accent-green">
+      <h4>Backend (pip)</h4>
+      <p>firebase_functions ~0.1.0, firebase-admin (auto-included), google-cloud-firestore</p>
+    </div>
+    <div class="card accent-green">
+      <h4>Dev Tools</h4>
+      <p>Angular CLI 16.2, TypeScript 5.1, Firebase CLI, Karma + Jasmine (unit tests)</p>
+    </div>
+    <div class="card accent-green">
+      <h4>GCP Services</h4>
+      <p>Cloud Functions (gen 1), Cloud Firestore, Firebase Hosting, Cloud Run (production URLs)</p>
+    </div>
+  </div>
+
+  <br/>
+  <div style="background:linear-gradient(135deg,#0d1117,#1a1a2e);border-radius:12px;padding:24px 28px;text-align:center;">
+    <div style="font-size:22pt;font-weight:800;color:#e6edf3;margin-bottom:6px;">Kode<span style="color:#a78bfa;">Hub</span></div>
+    <div style="color:#8b949e;font-size:9pt;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Major Project II · 2026</div>
+    <div style="color:#8b949e;font-size:10pt;">Suhan &nbsp;·&nbsp; Tanisha &nbsp;·&nbsp; Soumya</div>
+  </div>
+</div>
+
+</body>
+</html>

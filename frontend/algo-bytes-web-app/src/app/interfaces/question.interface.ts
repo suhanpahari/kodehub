@@ -61,7 +61,7 @@ export interface QuestionTable {
 
 export const difficultyLevelProperties = {
   1: { cssClass: 'text-success fw-bold', label: 'Easy' },
-  2: { cssClass: 'text-warning', label: 'Medium' },
+  2: { cssClass: 'kh-accent', label: 'Medium' },
   3: { cssClass: 'text-danger', label: 'Hard' },
   4: { cssClass: 'text-secondary', label: 'Expert' },
 };
@@ -75,7 +75,7 @@ export const userQuestionStatusPropeties = {
   1: {
     icon: 'pi-minus-circle',
     label: 'Attempted',
-    cssClass: 'text-warning',
+    cssClass: 'kh-accent',
   },
   2: {
     icon: 'pi-check-circle',

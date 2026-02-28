@@ -22,6 +22,7 @@ import { TestResult } from 'src/app/interfaces/test-result.interface';
 import { DataService } from 'src/app/services/data.service';
 import { ApplicationService } from 'src/app/services/http-services/application.service';
 import { SubmissionService } from 'src/app/services/http-services/submission.service';
+import { BrowserExecutionService } from 'src/app/services/browser-execution.service';
 import { PromptComponent } from './layout/prompt/prompt.component';
 
 export interface WindowSize {
@@ -46,11 +47,13 @@ export class ProblemComponent implements OnInit {
   testResult!: TestResult;
   functionArguments: string[] = [];
   avialableHeight = 0;
+  private testcases: { tid: string; input: any[]; expected: any }[] = [];
 
   constructor(
     public dataService: DataService,
     private applicationService: ApplicationService,
     private submissionService: SubmissionService,
+    private browserExecutionService: BrowserExecutionService,
     route: ActivatedRoute
   ) {
     this.avialableHeight = window.innerHeight;
@@ -78,6 +81,7 @@ export class ProblemComponent implements OnInit {
     this.applicationService.getQuestion(qid).subscribe({
       next: (result: any) => {
         this.question = result.question;
+        this.testcases = result.testcases ?? [];
         this.dataService.qid = qid;
         this.functionArguments = this.question.functionArguments;
         this.loadingState.question = QuestionState.COMPLETE;
@@ -106,7 +110,7 @@ export class ProblemComponent implements OnInit {
       submit: codeEvent.submit,
       language: codeEvent.language,
     };
-    this.submissionService.execute(payload).subscribe({
+    this.browserExecutionService.execute(payload.code, this.testcases, payload.submit, payload.uid, payload.qid, payload.language).subscribe({
       next: (result: any) => {
         this.testResult = result;
 

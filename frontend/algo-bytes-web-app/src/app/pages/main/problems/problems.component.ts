@@ -31,7 +31,7 @@ const mainActionButtons: {
   },
   {
     icon: 'pi-bolt',
-    iconStyleClass: 'text-warning',
+    iconStyleClass: 'kh-accent',
     label: 'Top <strong>10</strong> Problems',
     routerLink: '/problems/top-10',
     value: QuestionLevel.TOP_10,

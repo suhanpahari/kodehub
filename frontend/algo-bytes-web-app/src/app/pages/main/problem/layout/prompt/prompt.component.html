@@ -29,7 +29,7 @@
       [ngClass]="loadingState.isSubmissionTab ? 'fw-bold' : 'txt-secondary '"
     >
       <i
-        class="pi pi-history pe-2 text-warning align-middle"
+        class="pi pi-history pe-2 kh-accent align-middle"
         style="font-size: 0.9rem"
       ></i>
       <span class="align-middle">Submissions</span>
@@ -49,7 +49,7 @@
         style="font-size: 0.85rem"
         [ngClass]="
           dataService.questionTable?.bookmark
-            ? 'pi-star-fill text-warning'
+            ? 'pi-star-fill kh-accent'
             : 'pi-star'
         "
       ></i>
@@ -294,22 +294,6 @@
           <br />
         </div>
 
-        <div class="font-sm py-2 border-top px-2 text-secondary">
-          <small>
-            <strong>Disclaimer:</strong> This application is intended for
-            personal experimentation and learning only. The application uses
-            questions taken from
-            <a
-              class="fw-s text-decoration-underline text-secondary"
-              target="_blank"
-              href="https://leetcode.com/"
-              >LeetCode</a
-            >
-
-            platform and is subjected to their terms of use and copyright
-            policies.
-          </small>
-        </div>
       </ng-template>
     </div>
   </div>

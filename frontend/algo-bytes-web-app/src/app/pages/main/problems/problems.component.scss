@@ -22,9 +22,8 @@ a:hover {
   width: 100%;
   min-height: 250px;
   position: relative;
-  background: rgb(2, 0, 36);
-  //background-image: radial-gradient(circle, #004067 0%, #1e1e1e 100%);
-  background-image: radial-gradient(circle, #3e3e3e 0%, #1e1e1e 75%);
+  background: var(--kh-bg);
+  background-image: radial-gradient(ellipse at center, #2d1f5e 0%, #0d1117 70%);
 }
 
 .brand-section-content {
