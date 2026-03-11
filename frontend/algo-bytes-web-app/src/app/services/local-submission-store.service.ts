@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
 import { ProgrammingLanguage } from '../interfaces/question.interface';
 
 interface StoredSubmission {
@@ -16,6 +17,7 @@ const STORE_KEY = 'kh_submissions';
 
 @Injectable({ providedIn: 'root' })
 export class LocalSubmissionStoreService {
+  submissionUpdateEvent = new Subject<void>();
 
   private all(): StoredSubmission[] {
     try {
@@ -43,7 +45,12 @@ export class LocalSubmissionStoreService {
       time: new Date().toISOString(),
     };
     this.save([...this.all(), entry]);
+    this.submissionUpdateEvent.next();
     return sid;
+  }
+
+  getUserSubmissions(uid: string) {
+    return this.all().filter(s => s.uid === uid);
   }
 
   getUserQuestionSubmissions(uid: string, qid: string) {

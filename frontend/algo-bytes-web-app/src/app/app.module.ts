@@ -41,6 +41,10 @@ import { RippleModule } from 'primeng/ripple';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { StatsComponent } from './pages/main/problems/layout/stats/stats.component';
 import { MainComponent } from './pages/main/main.component';
+import { LandingComponent } from './pages/landing/landing.component';
+import { AdminLoginComponent } from './pages/admin-login/admin-login.component';
+import { StudentLoginComponent } from './pages/student-login/student-login.component';
+import { HeatmapComponent } from './pages/main/problems/layout/heatmap/heatmap.component';
 
 @NgModule({
   declarations: [
@@ -53,6 +57,10 @@ import { MainComponent } from './pages/main/main.component';
     ProblemsComponent,
     StatsComponent,
     MainComponent,
+    LandingComponent,
+    AdminLoginComponent,
+    StudentLoginComponent,
+    HeatmapComponent,
   ],
   imports: [
     BrowserModule,

@@ -1,10 +1,11 @@
 <nav
+  *ngIf="showAppNavbar"
   class="navbar sticky-top cust-bg-primary navbar-expand-lg navbar-dark border-bottom"
 >
   <div class="container-fluid">
     <a
       class="navbar-brand text-secondary"
-      routerLink="/problems"
+      routerLink="/"
       title="Go to home"
     >
       <span class="h6">
@@ -33,43 +34,22 @@
           <a
             class="nav-link"
             aria-current="page"
-            title="Go to all problems"
+            title="Go to day-wise problems"
             routerLink="/problems"
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
           >
-            <span class="font-sm">Problems</span>
-          </a>
-        </li>
-        <li class="nav-item ps-2">
-          <a
-            class="nav-link"
-            aria-current="page"
-            title="Go to all problems"
-            routerLink="/problems/top-10"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }"
-          >
-            <span class="font-sm"> Top 10 Problems</span>
-          </a>
-        </li>
-        <li class="nav-item ps-2">
-          <a
-            class="nav-link"
-            aria-current="page"
-            title="Go to all problems"
-            routerLink="/problems/top-25"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }"
-          >
-            <span class="font-sm"> Top 25 Problems</span>
+            <span class="font-sm">Daily Practice</span>
           </a>
         </li>
       </ul>
       <form class="d-flex">
         <div class="font-sm align-middle pt-1">
           <small class="txt-secondary">
-            Logged in as <strong class="text-light">{{ dataService.user.username || 'Guest' }}</strong>
+            Welcome <strong class="text-light">{{ dataService.user.username || 'Student' }}</strong>
+            <button type="button" class="btn btn-sm btn-outline-light py-0 px-2 ms-2" (click)="logout()">
+              Logout
+            </button>
           </small>
         </div>
       </form>

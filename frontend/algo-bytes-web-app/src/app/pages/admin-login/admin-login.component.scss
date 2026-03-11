@@ -1,0 +1,16 @@
+.admin-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0d1117;
+  padding: 20px;
+}
+
+.admin-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  background: #111827;
+  border-color: #334155 !important;
+}

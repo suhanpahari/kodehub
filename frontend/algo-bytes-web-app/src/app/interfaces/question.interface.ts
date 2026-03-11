@@ -57,6 +57,7 @@ export interface QuestionTable {
   status: UserQuestionStatus;
   bookmark: boolean;
   questionLevel: QuestionLevel;
+  dayNumber: number;
 }
 
 export const difficultyLevelProperties = {

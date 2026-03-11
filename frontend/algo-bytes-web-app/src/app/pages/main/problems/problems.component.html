@@ -8,85 +8,36 @@
             style="font-size: 3rem"
           ></i>
         </span>
-
         <span class="h1 title-algo text-light fw-bold align-middle">Kode</span>
         <span class="h1 title-blitz kh-accent align-middle">Hub</span>
       </div>
       <div class="font-sm pt-2 h6 text-light opacity-75">
-        Your Hub for Coding Mastery — Practice, Learn, Excel!
+        Your Hub for Coding Mastery - Practice, Learn, Excel
       </div>
-      <div class="font-sm pt-3">
-        <small class="text-light">
-          <i
-            class="pi pi-sparkles align-middle pe-1 kh-cyan"
-            style="font-size: 1rem"
-          ></i>
-          <span class="align-middle txt-secondary">
-            Developed by <strong class="text-light">Suhan, Tanisha &amp; Somya</strong>
-          </span>
-        </small>
-      </div>
+      <!-- <div class="font-sm pt-2 txt-secondary">
+        Developed by Suhan, Tanisha, and Somya in India.
+      </div> -->
     </div>
   </div>
 
   <div class="container pt-4 mt-2">
-    <div class="d-flex flex-row">
-      <!-- Problem Table Section -->
-      <div class="align-items-centser" style="width: 85%; padding: 8px 24px">
-        <!-- Main action buttons -->
-        <div class="d-flex">
-          <div
-            *ngFor="let actionButton of mainActionButtons"
-            class="rounded-pill me-3 p-0"
-            [ngClass]="{
-              'bg-highlight':
-                dataService.filterQuestionLevel !== actionButton.value
-            }"
-          >
-            <a
-              pRipple
-              class="btn btn-sm px-3 py-1 m-0 a-button rounded-pill"
-              [ngClass]="{
-                'bg-light text-dark border border-0 shadow-sm ':
-                  dataService.filterQuestionLevel === actionButton.value
-              }"
-              pTooltip=""
-              [routerLink]="actionButton.routerLink"
-              tooltipPosition="bottom"
-            >
-              <i
-                class="pi pe-2 align-middle"
-                style="font-size: 1rem"
-                [ngClass]="[actionButton.icon, actionButton.iconStyleClass]"
-              ></i>
-              <span
-                class="align-middle"
-                [ngClass]="
-                  dataService.filterQuestionLevel === actionButton.value
-                    ? 'text-dark'
-                    : 'text-light '
-                "
-                [innerHTML]="actionButton.label"
-              >
-              </span>
-            </a>
+    <div class="d-flex flex-row main-layout">
+      <div class="problems-pane content-card rounded-4">
+        <div class="d-flex mb-3 align-items-center">
+          <div>
+            <h5 class="text-light mb-1">Problemset</h5>
+            <div class="txt-secondary small">
+              Day {{ selectedDay }} | {{ getRoadmapDate(selectedDay) | date : 'EEE, MMM d, y' }}
+            </div>
           </div>
           <div class="ms-auto a-button rounded-pill bg-highlight shadow-sm">
-            <button
-              pRipple
-              class="btn btn-sm px-3 py-1 rounded-pill"
-              tooltipPosition="bottom"
-              (click)="onPickAny()"
-            >
-              <i
-                class="pi pi-sync pe-2 align-middle text-success"
-                style="font-size: 0.9rem"
-              ></i>
-              <span class="align-middle text-light"> Pick Any </span>
+            <button pRipple class="btn btn-sm px-3 py-1 rounded-pill" (click)="onPickAny()">
+              <i class="pi pi-sync pe-2 align-middle text-success" style="font-size: 0.9rem"></i>
+              <span class="align-middle text-light">Pick Any</span>
             </button>
           </div>
         </div>
-        <br />
+
         <ng-container
           *ngIf="
             dataService.applicationState === applicationState.ERROR;
@@ -98,44 +49,26 @@
             style="padding-top: 10%; padding-bottom: 10%"
           >
             <div class="text-center">
-              <i
-                class="pi pi-exclamation-triangle text-danger"
-                style="font-size: 3rem"
-              ></i>
+              <i class="pi pi-exclamation-triangle text-danger" style="font-size: 3rem"></i>
               <br />
               <div class="py-3">
-                <h5 class="text-danger pb-2 border-bottom">
-                  Something went wrong!
-                </h5>
-                <h6 class="text-danger pt-2">
-                  Error occured while fetching the list of problems.
-                </h6>
-                <h6 class="text-danger">
-                  Please retry or refresh the page after sometime
-                </h6>
+                <h5 class="text-danger pb-2 border-bottom">Something went wrong!</h5>
+                <h6 class="text-danger pt-2">Error occured while fetching the list of problems.</h6>
               </div>
-
-              <a
-                class="txt-secondary pointer"
-                tooltipPosition="bottom"
-                (click)="reloadPage()"
-              >
-                <i
-                  class="pi pi-replay pe-1 align-middle"
-                  style="font-size: 0.8rem"
-                ></i>
+              <a class="txt-secondary pointer" (click)="reloadPage()">
+                <i class="pi pi-replay pe-1 align-middle" style="font-size: 0.8rem"></i>
                 <span>Retry</span>
               </a>
             </div>
           </div>
         </ng-container>
+
         <ng-template #mainQuestionsTemplate>
           <p-table
-            #dt2
             dataKey="id"
             [rowHover]="true"
             [lazy]="false"
-            [value]="dataService.filteredQuestions"
+            [value]="dayQuestions"
             styleClass="p-datatable-sm p-datatable-striped p-2"
             [paginator]="true"
             [rows]="15"
@@ -144,27 +77,15 @@
           >
             <ng-template pTemplate="header">
               <tr class="font-sm txt-secondary border-bottom">
-                <th class="ps-3" style="width: 10%" pSortableColumn="status">
-                  Status
-                </th>
-                <th style="width: 34%" pSortableColumn="title">Title</th>
-
-                <th style="width: 13%" pSortableColumn="acceptance">
-                  Acceptance
-                </th>
-                <th style="width: 13%" pSortableColumn="diff">Difficulty</th>
+                <th class="ps-3" style="width: 10%">Status</th>
+                <th style="width: 34%">Title</th>
+                <th style="width: 13%">Acceptance</th>
+                <th style="width: 13%">Difficulty</th>
                 <th class="ps-3" style="width: 30%">Tags</th>
-
-                <th
-                  style="width: 15%"
-                  class="text-end pe-3"
-                  pSortableColumn="bookmark"
-                >
-                  Bookmark
-                </th>
+                <th style="width: 15%" class="text-end pe-3">Bookmark</th>
               </tr>
             </ng-template>
-            <ng-template pTemplate="body" let-question let-rowIndex="rowIndex">
+            <ng-template pTemplate="body" let-question>
               <ng-container
                 *ngIf="
                   dataService.applicationState === applicationState.LOADING;
@@ -190,43 +111,27 @@
                           userQuestionStatusPropeties[question.status].icon,
                           userQuestionStatusPropeties[question.status].cssClass
                         ]"
-                        [pTooltip]="
-                          userQuestionStatusPropeties[question.status].label
-                        "
-                        tooltipPosition="right"
                       ></i>
                     </a>
                   </td>
                   <td>
                     <a [routerLink]="[question.qid]"> {{ question.title }}</a>
                   </td>
-
                   <td>
-                    <span
-                      class="px-2"
-                      pTooltip="Accepted {{ question.accepted }} out of {{
-                        question.submitted
-                      }} submissions"
-                    >
+                    <span class="px-2">
                       {{
                         (question.submitted > 0
                           ? (question.accepted / question.submitted) * 100
                           : 0
                         ).toFixed(1)
-                      }}%</span
-                    >
+                      }}%
+                    </span>
                   </td>
                   <td>
-                    <span
-                      class="px-2 py-1 my-2"
-                      [ngClass]="
-                        difficultyLevelProperties[question.diff].cssClass
-                      "
-                    >
+                    <span class="px-2 py-1 my-2" [ngClass]="difficultyLevelProperties[question.diff].cssClass">
                       {{ difficultyLevelProperties[question.diff].label }}
                     </span>
                   </td>
-
                   <td>
                     <small
                       *ngFor="let tag of question.tags"
@@ -235,27 +140,20 @@
                       {{ tag }}
                     </small>
                   </td>
-
                   <td class="text-end pe-4">
-                    <div>
-                      <button
-                        pRipple
-                        class="btn btn-sm p-0 px-2 rounded-pill border-0"
-                        (click)="onBookmark(rowIndex)"
-                        pTooltip="Bookmark"
-                        tooltipPosition="bottom"
-                      >
-                        <i
-                          class="pi align-middle"
-                          style="font-size: 0.85rem"
-                          [ngClass]="
-                            question.bookmark
-                              ? 'pi-star-fill kh-accent'
-                              : 'pi-star txt-secondary'
-                          "
-                        ></i>
-                      </button>
-                    </div>
+                    <button
+                      pRipple
+                      class="btn btn-sm p-0 px-2 rounded-pill border-0"
+                      (click)="onBookmark(question)"
+                    >
+                      <i
+                        class="pi align-middle"
+                        style="font-size: 0.85rem"
+                        [ngClass]="
+                          question.bookmark ? 'pi-star-fill kh-accent' : 'pi-star txt-secondary'
+                        "
+                      ></i>
+                    </button>
                   </td>
                 </tr>
               </ng-template>
@@ -264,8 +162,47 @@
         </ng-template>
       </div>
 
-      <!-- Stats Section -->
-      <div style="width: 15%">
+      <div class="sidebar-pane">
+        <div class="bg-highlight rounded-4 p-3 mb-3 roadmap-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <strong class="text-light">Week Navigator</strong>
+              <div class="txt-secondary small">Current is based on today's date</div>
+            </div>
+            <div class="d-flex gap-1">
+              <button class="btn btn-sm btn-outline-light" (click)="moveLeft()" [disabled]="previousDay === null">
+                <i class="pi pi-chevron-left"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-light" (click)="moveRight()" [disabled]="nextDay === null">
+                <i class="pi pi-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="roadmap-strip mt-3">
+            <button class="roadmap-node" [disabled]="previousDay === null" (click)="previousDay !== null && selectDay(previousDay)">
+              <small class="txt-secondary">{{ previousDay ? (getRoadmapDate(previousDay) | date : 'EEE') : '-' }}</small>
+              <div class="text-light">{{ previousDay ? 'Day ' + previousDay : '-' }}</div>
+              <div class="txt-secondary small">
+                {{ previousDay ? (getRoadmapDate(previousDay) | date : 'MMM d') : '' }}
+              </div>
+            </button>
+            <button class="roadmap-node active" (click)="selectDay(selectedDay)">
+              <small class="text-dark">{{ getRoadmapDate(selectedDay) | date : 'EEE' }}</small>
+              <div class="text-dark fw-bold">Day {{ selectedDay }}</div>
+              <div class="text-dark small">{{ getRoadmapDate(selectedDay) | date : 'MMM d' }}</div>
+            </button>
+            <button class="roadmap-node" [disabled]="nextDay === null" (click)="nextDay !== null && selectDay(nextDay)">
+              <small class="txt-secondary">{{ nextDay ? (getRoadmapDate(nextDay) | date : 'EEE') : '-' }}</small>
+              <div class="text-light">{{ nextDay ? 'Day ' + nextDay : '-' }}</div>
+              <div class="txt-secondary small">
+                {{ nextDay ? (getRoadmapDate(nextDay) | date : 'MMM d') : '' }}
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <app-heatmap class="d-block mb-3"></app-heatmap>
         <app-stats></app-stats>
       </div>
     </div>

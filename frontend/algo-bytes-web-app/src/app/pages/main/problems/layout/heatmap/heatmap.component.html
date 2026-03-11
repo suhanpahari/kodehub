@@ -1,0 +1,17 @@
+<div class="heatmap-card bg-highlight rounded-4 p-3">
+  <div class="mb-2">
+    <div class="text-light fw-bold">Commit Heatmap</div>
+    <small class="txt-secondary">All submissions</small>
+  </div>
+
+  <div class="heatmap-grid">
+    <div class="week-column" *ngFor="let week of heatmapGrid">
+      <div
+        class="cell"
+        *ngFor="let day of week"
+        [ngClass]="getHeatLevelClass(day.count)"
+        [attr.title]="(day.date | date : 'mediumDate') + ': ' + day.count + ' submissions'"
+      ></div>
+    </div>
+  </div>
+</div>

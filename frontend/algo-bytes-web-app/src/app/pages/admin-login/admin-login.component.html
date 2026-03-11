@@ -1,0 +1,31 @@
+<div class="admin-page">
+  <div class="admin-card border rounded-4">
+    <ng-container *ngIf="!showComingSoon; else comingSoonTemplate">
+      <h3 class="text-light mb-1">Admin Login</h3>
+      <p class="txt-secondary mb-4">Sign in to manage cohorts and daily assignments.</p>
+
+      <label class="form-label txt-secondary">Admin ID</label>
+      <input class="form-control mb-3" [(ngModel)]="adminId" placeholder="Enter admin ID" />
+
+      <label class="form-label txt-secondary">Password</label>
+      <input
+        class="form-control mb-4"
+        [(ngModel)]="password"
+        type="password"
+        placeholder="Enter password"
+      />
+
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" (click)="login()">Login</button>
+        <a class="btn btn-outline-light" routerLink="/">Back to Home</a>
+      </div>
+    </ng-container>
+    <ng-template #comingSoonTemplate>
+      <h4 class="text-light mb-2">Admin dashboard coming soon.</h4>
+      <p class="txt-secondary mb-4">
+        The admin management area is under development.
+      </p>
+      <a class="btn btn-outline-light" routerLink="/">Back to Home</a>
+    </ng-template>
+  </div>
+</div>

@@ -27,10 +27,11 @@ export class MainComponent implements OnInit {
     this.dataService.addLoadingQuestion();
     this.applicationService.getApplicationData(payload).subscribe({
       next: (result: any) => {
+        const currentUser = this.dataService.user;
         this.dataService.user = {
-          uid: result.uid,
-          username: result.username,
-          email: result.email,
+          uid: currentUser.uid || result.uid,
+          username: currentUser.username || result.username,
+          email: currentUser.email || result.email,
         };
         this.dataService.processQuestions(
           result.questions,

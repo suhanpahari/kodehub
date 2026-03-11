@@ -41,6 +41,7 @@ export interface ProfileProblemStats {
   providedIn: 'root',
 })
 export class DataService {
+  private readonly defaultQuestionsPerDay = 5;
   private currUser: User = {
     uid: '',
     username: '',
@@ -77,7 +78,7 @@ export class DataService {
 
   processQuestions(allQuestions: any, userQuestions: any) {
     this.filteredQuestions = [];
-    this.questions = allQuestions.map((question: any): QuestionTable => {
+    this.questions = allQuestions.map((question: any, index: number): QuestionTable => {
       return {
         accepted: question.accepted,
         qid: question.qid,
@@ -98,6 +99,10 @@ export class DataService {
             ? userQuestions[question.qid].bookmark
             : false,
         questionLevel: question.questionLevel,
+        // Future ready: admin can later send explicit dayNumber in payload.
+        dayNumber:
+          question.dayNumber ??
+          Math.floor(index / this.defaultQuestionsPerDay) + 1,
       };
     });
 
@@ -155,6 +160,7 @@ export class DataService {
         status: UserQuestionStatus.UNSOLVED,
         bookmark: false,
         questionLevel: QuestionLevel.ALL,
+        dayNumber: 1,
       },
     ];
     this.filteredQuestions = this.questions;

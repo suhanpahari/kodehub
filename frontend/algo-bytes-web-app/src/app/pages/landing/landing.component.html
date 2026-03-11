@@ -1,0 +1,24 @@
+<div class="landing-page" (click)="closeLoginMenu()">
+  <header class="landing-header">
+    <div class="logo">KodeHub</div>
+    <div class="login-wrapper" (click)="$event.stopPropagation()">
+      <button class="btn btn-outline-light" (click)="toggleLoginMenu()">Login</button>
+      <div class="login-dropdown border rounded-3" *ngIf="loginMenuOpen">
+        <a routerLink="/admin-login" class="dropdown-link" (click)="closeLoginMenu()">Admin Login</a>
+        <a routerLink="/student-login" class="dropdown-link" (click)="closeLoginMenu()">Student Login</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero border rounded-4">
+    <h1 class="text-light">KodeHub</h1>
+    <p class="tagline">Your Hub for Coding Mastery - Practice, Learn, Excel</p>
+    <p class="description">
+      KodeHub helps students practice coding problems daily with a guided roadmap,
+      analytics, and a coding workspace built for consistent improvement.
+    </p>
+    <!-- <p class="credits">
+      Developed by <strong>Suhan, Tanisha, and Somya</strong>
+    </p> -->
+  </section>
+</div>
